@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sound Intensity Dashboard</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="dashboard-shell">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">ESP8266 Firebase Monitor</span>
+          <h1>Sound Intensity Dashboard</h1>
+        </div>
+        <div class="status-pill" aria-live="polite">
+          <span id="connectionDot" class="status-dot status-warn"></span>
+          <strong id="connectionText">Config needed</strong>
+        </div>
+      </header>
+
+      <section class="dashboard-grid" aria-label="Sound sensor readings">
+        <article class="panel gauge-panel">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Current Reading</span>
+              <h2>Sound Intensity</h2>
+            </div>
+            <span id="detectedBadge" class="reading-badge">Waiting</span>
+          </div>
+
+          <div id="intensityGauge" class="intensity-gauge" role="meter" aria-valuemin="0" aria-valuemax="1024" aria-valuenow="0">
+            <div class="gauge-core">
+              <strong id="soundValue">0</strong>
+              <span id="intensityLabel">No reading</span>
+            </div>
+          </div>
+
+          <div class="threshold-row">
+            <span>Threshold</span>
+            <strong id="thresholdValue">100</strong>
+          </div>
+          <div class="sound-meter" aria-hidden="true">
+            <span id="soundMeterFill"></span>
+          </div>
+        </article>
+
+        <article class="panel chart-panel">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Realtime Stream</span>
+              <h2>Intensity Timeline</h2>
+            </div>
+            <span id="lastUpdateValue" class="panel-chip">--</span>
+          </div>
+          <canvas id="intensityChart" aria-label="Realtime sound intensity chart"></canvas>
+        </article>
+
+        <article class="panel stats-panel">
+          <div class="stat-card">
+            <span>Peak</span>
+            <strong id="peakValue">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Average</span>
+            <strong id="averageValue">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Delay</span>
+            <strong id="latencyValue">--</strong>
+          </div>
+          <div class="stat-card">
+            <span>Samples</span>
+            <strong id="sampleCountValue">0</strong>
+          </div>
+        </article>
+
+        <article class="panel connection-panel">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Live Database</span>
+              <h2>Firebase Status</h2>
+            </div>
+          </div>
+          <dl class="connection-list">
+            <div>
+              <dt>Auth</dt>
+              <dd id="authStatus">Waiting</dd>
+            </div>
+            <div>
+              <dt>Realtime DB</dt>
+              <dd id="databaseStatus">Waiting</dd>
+            </div>
+            <div>
+              <dt>Path</dt>
+              <dd>/soundData</dd>
+            </div>
+            <div>
+              <dt>Sensor State</dt>
+              <dd id="sensorState">No reading</dd>
+            </div>
+          </dl>
+          <p id="statusMessage" class="status-message">Waiting for Firebase configuration.</p>
+        </article>
+
+        <article class="panel history-panel">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Recent Samples</span>
+              <h2>Intensity Bars</h2>
+            </div>
+            <span id="detectedValue" class="panel-chip">NO</span>
+          </div>
+          <div id="sampleBars" class="sample-bars" aria-label="Recent sound intensity samples"></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="./config.local.js"></script>
+    <script type="module" src="./dashboard.js"></script>
+  </body>
+</html>

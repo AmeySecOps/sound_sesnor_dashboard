@@ -1,0 +1,384 @@
+:root {
+  color-scheme: light;
+  --bg: #eef5f8;
+  --panel: #ffffff;
+  --panel-soft: #f7fbfd;
+  --ink: #102033;
+  --muted: #637487;
+  --line: rgba(16, 32, 51, 0.12);
+  --green: #16a34a;
+  --yellow: #f5b700;
+  --coral: #ef5350;
+  --blue: #1e88e5;
+  --cyan: #08a7c9;
+  --shadow: 0 18px 45px rgba(27, 60, 84, 0.13);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(8, 167, 201, 0.14), transparent 30%),
+    linear-gradient(135deg, #eef5f8 0%, #f7fbfd 48%, #edf7ef 100%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.dashboard-shell {
+  width: min(1280px, 100%);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: clamp(18px, 3vw, 34px);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.topbar h1,
+.panel h2 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.topbar h1 {
+  margin-top: 4px;
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1;
+}
+
+.eyebrow,
+.stat-card span,
+.threshold-row span,
+.connection-list dt {
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 850;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.status-pill,
+.reading-badge,
+.panel-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.82);
+  white-space: nowrap;
+}
+
+.status-pill {
+  gap: 9px;
+  box-shadow: var(--shadow);
+}
+
+.status-dot {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 11px;
+  border-radius: 999px;
+  background: var(--coral);
+  box-shadow: 0 0 0 5px rgba(239, 83, 80, 0.14);
+}
+
+.status-online {
+  background: var(--green);
+  box-shadow: 0 0 0 5px rgba(22, 163, 74, 0.16);
+}
+
+.status-warn {
+  background: var(--yellow);
+  box-shadow: 0 0 0 5px rgba(245, 183, 0, 0.16);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.82fr) minmax(360px, 1.18fr);
+  grid-template-areas:
+    "gauge chart"
+    "stats chart"
+    "connection history";
+  gap: 16px;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow);
+}
+
+.panel-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 18px 0;
+}
+
+.panel h2 {
+  margin-top: 3px;
+  font-size: clamp(1.2rem, 2.4vw, 1.65rem);
+}
+
+.gauge-panel {
+  grid-area: gauge;
+  min-height: 430px;
+}
+
+.chart-panel {
+  grid-area: chart;
+  min-height: 520px;
+}
+
+.stats-panel {
+  grid-area: stats;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px;
+}
+
+.connection-panel {
+  grid-area: connection;
+}
+
+.history-panel {
+  grid-area: history;
+  min-height: 230px;
+}
+
+.intensity-gauge {
+  --level: 0%;
+  display: grid;
+  place-items: center;
+  width: min(300px, 74vw);
+  aspect-ratio: 1;
+  margin: 28px auto 20px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, #ffffff 0 58%, transparent 59%),
+    conic-gradient(var(--green) 0 var(--level), rgba(16, 32, 51, 0.09) var(--level) 100%);
+  box-shadow: inset 0 0 0 1px var(--line), 0 18px 40px rgba(8, 167, 201, 0.12);
+}
+
+.gauge-core {
+  display: grid;
+  place-items: center;
+  width: 64%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.gauge-core strong {
+  font-size: clamp(3.2rem, 10vw, 5.4rem);
+  line-height: 0.9;
+}
+
+.gauge-core span {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.threshold-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(300px, 74vw);
+  margin: 0 auto;
+}
+
+.sound-meter {
+  width: min(300px, 74vw);
+  height: 12px;
+  margin: 10px auto 22px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(16, 32, 51, 0.09);
+}
+
+.sound-meter span {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--green), var(--yellow), var(--coral));
+  transition: width 90ms linear;
+}
+
+#intensityChart {
+  display: block;
+  width: calc(100% - 36px);
+  height: 430px;
+  margin: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #fbfdff 0%, #f3f8fb 100%);
+}
+
+.stat-card {
+  display: grid;
+  gap: 6px;
+  min-height: 108px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  background: var(--panel-soft);
+}
+
+.stat-card strong {
+  align-self: end;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.6rem, 5vw, 2.7rem);
+  line-height: 1;
+}
+
+.connection-list {
+  display: grid;
+  gap: 10px;
+  margin: 16px 18px 0;
+}
+
+.connection-list div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+
+.connection-list dd,
+.connection-list dt {
+  margin: 0;
+}
+
+.connection-list dd {
+  max-width: 65%;
+  overflow-wrap: anywhere;
+  text-align: right;
+  font-weight: 800;
+}
+
+.status-message {
+  min-height: 44px;
+  margin: 14px 18px 18px;
+  border-radius: 8px;
+  padding: 12px;
+  color: #315066;
+  background: #edf7fb;
+  line-height: 1.45;
+}
+
+.sample-bars {
+  display: grid;
+  grid-template-columns: repeat(32, minmax(5px, 1fr));
+  align-items: end;
+  gap: 5px;
+  height: 142px;
+  margin: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  background: var(--panel-soft);
+}
+
+.sample-bar {
+  min-height: 4px;
+  border-radius: 999px 999px 2px 2px;
+  background: var(--cyan);
+  transition: height 120ms ease, background-color 120ms ease;
+}
+
+.sample-bar.detected {
+  background: var(--coral);
+}
+
+.reading-badge.detected {
+  color: white;
+  border-color: transparent;
+  background: var(--coral);
+}
+
+.reading-badge.quiet {
+  color: white;
+  border-color: transparent;
+  background: var(--green);
+}
+
+@media (max-width: 920px) {
+  .topbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .status-pill {
+    width: fit-content;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "gauge"
+      "stats"
+      "chart"
+      "connection"
+      "history";
+  }
+
+  .chart-panel {
+    min-height: 430px;
+  }
+
+  #intensityChart {
+    height: 330px;
+  }
+}
+
+@media (max-width: 520px) {
+  .dashboard-shell {
+    padding: 14px;
+  }
+
+  .panel-header,
+  .connection-list div {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .connection-list dd {
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .stats-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .sample-bars {
+    grid-template-columns: repeat(24, minmax(4px, 1fr));
+  }
+}
